@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 
-module RO_Array #(NUM_RO = 32)(rst, en, y);
-    input rst, en;
+module RO_Array #(NUM_RO = 32)(en, y);
+    input en;
     output wire [NUM_RO-1:0] y;
 
     //NUM_RO should in order of 2 to keep up with the IP's architecture
@@ -10,7 +10,7 @@ module RO_Array #(NUM_RO = 32)(rst, en, y);
 
     generate
         for(i = 0; i < NUM_RO; i = i + 1) begin : RO_GEN
-            RO_1 ro_inst(.rst(rst),.en(en),.y(y[i]));
+            RO_1 ro_inst(.en(en),.y(y[i]));
         end
     endgenerate
 
